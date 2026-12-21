@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root{
-    --paper:#f3f0e9;      /* 따뜻한 종이색 */
+    --paper:#ffffff;      /* 화이트 배경 */
     --ink:#1c1b19;
     --mute:#8a857b;
     --line:#d9d4c8;
@@ -23,18 +23,19 @@
   a{color:inherit;text-decoration:none}
   a:hover{opacity:.55}
   /* 종이 질감 */
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
   .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);padding:0 var(--m)}
 
   /* 상단 고정 바 */
   header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:var(--m);
-         background:linear-gradient(var(--paper) 70%,rgba(243,240,233,0))}
+         background:linear-gradient(var(--paper) 70%,rgba(255,255,255,0))}
   header .brand{grid-column:1/4;font-size:18px;line-height:20px}
   header .brand small{display:block;font-size:18px;color:var(--mute)}
   header nav{grid-column:7/13;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--g)}
   header nav a:last-child{text-align:right}
+  header nav a.on{font-weight:600}
 
   /* 하단 고정 바 */
   footer{padding:24px 0 var(--m);font-size:13px;border-top:1px solid var(--line);margin:0 var(--m)}
@@ -55,7 +56,7 @@
   .intro .no{grid-column:1/4;color:var(--mute)}
 
   /* 스토어 블록 */
-  .store{margin-bottom:240px;align-items:end}
+  .store{margin-bottom:240px;align-items:end;scroll-margin-top:96px}
   .store:last-child{margin-bottom:140px}
   .store figure{position:relative;overflow:hidden;background:#e4dfd4}
   .store figure img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;
@@ -178,6 +179,16 @@
     var op=sec.querySelector('.open'); if(op) op.addEventListener('click',function(){ gcEvent('open-spotify/'+s.id); });
     wrap.appendChild(sec);
   });
+
+  /* 메뉴: 누르거나 화면에 보이는 매장을 굵게 */
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  function mark(id){ links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+id); }); }
+  links.forEach(function(a){ a.addEventListener('click',function(){ mark(a.getAttribute('href').slice(1)); }); });
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); },{rootMargin:'-45% 0px -45% 0px'});
+    S.forEach(function(s){ var el=document.getElementById(s.id); if(el) so.observe(el); });
+  }
+  if(location.hash) mark(location.hash.slice(1));
 
   /* 스크롤 시 부드럽게 나타나기 */
   var els=[].slice.call(document.querySelectorAll('.reveal'));
