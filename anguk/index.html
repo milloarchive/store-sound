@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STORE SOUND — anguk</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>body{font-family:"Pretendard",sans-serif;background:#f6f5f2;color:#6b6b6b;display:flex;height:100vh;align-items:center;justify-content:center;font-size:14px;margin:0}</style>
+</head><body>Opening playlist…
+<script src="../stores.js"></script>
+<script>
+  var s=(window.STORES||[]).filter(function(x){return x.id==="anguk";})[0];
+  var go=s&&s.playlist ? s.playlist : "/#anguk";
+  /* QR 스캔 수 집계 (GoatCounter) */
+  if(window.GOATCOUNTER){
+    var i=new Image();
+    i.src="https://"+window.GOATCOUNTER+".goatcounter.com/count?p="+encodeURIComponent(location.host+"/qr/anguk")+"&t=QR%20anguk&e=true&rnd="+Date.now();
+  }
+  setTimeout(function(){ location.replace(go); }, 350);
+</script></body></html>
