@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STORE SOUND — milloarchive</title>
+<meta name="description" content="milloarchive STORE SOUND — Seongsu / Suwon / Anguk">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#111; --sub:#6b6b6b; --line:#e3e1dc; --paper:#f6f5f2; --tile:#dcd9d2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink)}
+  body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,sans-serif;
+       -webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+  header.top{border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;
+       font-size:13px;font-weight:500}
+  header.top .brand{font-weight:700;font-size:15px;letter-spacing:-0.02em}
+  header.top .tag{color:var(--sub);letter-spacing:0.08em}
+
+  .intro{padding:72px 0 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .intro h1{font-size:clamp(40px,7vw,88px);font-weight:700;line-height:0.95;letter-spacing:-0.04em}
+  .intro .copy{text-align:right;max-width:380px}
+  .intro .copy .en{font-size:15px;line-height:1.6;color:var(--ink);font-weight:500}
+  .intro .copy .ko{font-size:13px;line-height:1.75;color:var(--sub);margin-top:14px}
+
+  .stores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:56px}
+  .store{all:unset;cursor:pointer;display:block}
+  .store .img{position:relative;aspect-ratio:1/1;background:var(--tile);overflow:hidden;container-type:inline-size}
+  .store .img img{width:100%;height:100%;object-fit:cover;display:block;
+       transition:transform .6s ease,filter .4s ease;filter:grayscale(25%)}
+  .store:hover .img img{transform:scale(1.03);filter:grayscale(0)}
+  .store .img .ph{position:absolute;inset:0;display:none;align-items:flex-end;padding:20px;
+       font-size:24cqw;font-weight:700;letter-spacing:-0.05em;color:#c9c5bc;padding:6cqw}
+  .store .img.noimg .ph{display:flex}
+  .store .img.noimg img{display:none}
+  .store .meta{display:flex;justify-content:space-between;align-items:baseline;
+       padding:14px 0 10px;border-bottom:1px solid var(--line);transition:border-color .3s}
+  .store .meta .nm{font-size:22px;font-weight:600;letter-spacing:-0.03em}
+  .store .meta .no{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .store .lb{font-size:11px;color:var(--sub);letter-spacing:0.08em;padding-top:8px}
+  .store[aria-selected="true"] .meta{border-bottom:2px solid var(--ink);padding-bottom:9px}
+  .store:focus-visible .img{outline:2px solid var(--ink);outline-offset:3px}
+
+  .player{border-top:1px solid var(--ink);padding:32px 0 80px;
+       display:grid;grid-template-columns:1fr 2fr;gap:40px}
+  .player .info .kicker{font-size:11px;letter-spacing:0.12em;color:var(--sub)}
+  .player .info h2{font-size:40px;font-weight:700;letter-spacing:-0.04em;margin:10px 0 4px}
+  .player .info .open{display:inline-block;margin-top:28px;font-size:13px;font-weight:600;
+       padding:12px 20px;background:var(--ink);color:#fff;border-radius:999px}
+  .player .info .open[hidden]{display:none}
+  .player .embed{min-height:352px;background:#ecebe7;border-radius:12px;overflow:hidden;
+       display:flex;align-items:center;justify-content:center}
+  .player .embed iframe{width:100%;height:452px;border:0;display:block}
+  .player .embed .wait{font-size:14px;color:var(--sub);text-align:center;line-height:1.7}
+
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;height:64px;align-items:center;
+       font-size:12px;color:var(--sub)}
+
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .intro{padding:44px 0 28px;flex-direction:column;align-items:flex-start}
+    .intro .copy{text-align:left}
+    .intro .copy br{display:none}
+    .intro .copy .en{font-size:14px}
+    .stores{gap:8px;padding-bottom:36px}
+    .store .meta .nm{font-size:15px}
+    .store .meta .no{display:none}
+    .store .lb{display:none}
+    .player{grid-template-columns:1fr;gap:20px;padding:24px 0 56px}
+    .player .info h2{font-size:30px}
+    .player .info .open{margin-top:16px}
+    .player .embed{min-height:180px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://milloarchive.com">milloarchive</a>
+    <span class="tag">STORE SOUND</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Store<br>Sound</h1>
+    <div class="copy">
+      <p class="en">The brand identity of milloarchive,<br>captured in a playlist for each store.<br>Hear the mood of our stores before you step inside.</p>
+      <p class="ko">milloarchive가 선보이는 브랜드 아이덴티티를<br>스토어별 플레이리스트로 담았습니다.<br>매장의 분위기를 음악으로 먼저 만나보세요.</p>
+    </div>
+  </section>
+
+  <section class="stores" id="stores" role="tablist" aria-label="Select a store"></section>
+
+  <section class="player" aria-live="polite">
+    <div class="info">
+      <div class="kicker" id="p-label"></div>
+      <h2 id="p-name"></h2>
+      <a class="open" id="p-open" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a>
+    </div>
+    <div class="embed" id="p-embed"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© HOUSEBYHOUSE CO.,LTD.</span>
+    <a href="https://milloarchive.com">milloarchive.com</a>
+  </div>
+</footer>
+
+<script src="stores.js"></script>
+<script>
+  /* 방문 통계: 주소 앞에 호스트를 붙여 채용 페이지와 구분 */
+  window.goatcounter = { path: function(p){ return location.host + p; } };
+  (function(){
+    if(!window.GOATCOUNTER) return;
+    var g=document.createElement('script'); g.async=true; g.src='https://gc.zgo.at/count.js';
+    g.setAttribute('data-goatcounter','https://'+window.GOATCOUNTER+'.goatcounter.com/count');
+    document.head.appendChild(g);
+  })();
+  function gcEvent(name){
+    try{ if(window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({ path: location.host + '/' + name, title: name, event: true }); }catch(e){}
+  }
+</script>
+<script>
+(function(){
+  var S = window.STORES || [];
+  var list = document.getElementById('stores');
+
+  function pid(url){
+    var m = (url||'').match(/playlist\/([A-Za-z0-9]+)/);
+    return m ? m[1] : '';
+  }
+  function pad(n){ return (n<10?'0':'') + n; }
+
+  S.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'store'; b.setAttribute('role','tab'); b.dataset.id = s.id;
+    b.innerHTML =
+      '<div class="img"><img alt="'+s.name+' store" src="'+s.image+'"><span class="ph">'+s.name+'</span></div>' +
+      '<div class="meta"><span class="nm">'+s.name+'</span><span class="no">'+pad(i+1)+' / '+pad(S.length)+'</span></div>' +
+      '<div class="lb">'+s.label+'</div>';
+    var img = b.querySelector('img');
+    img.onerror = function(){ img.parentNode.classList.add('noimg'); };
+    b.addEventListener('click', function(){ select(s.id, true); gcEvent('click-store/'+s.id); });
+    list.appendChild(b);
+  });
+
+  function select(id, push){
+    var s = S.filter(function(x){return x.id===id;})[0] || S[0];
+    if(!s) return;
+    [].forEach.call(list.children, function(el){
+      el.setAttribute('aria-selected', el.dataset.id===s.id ? 'true':'false');
+    });
+    document.getElementById('p-label').textContent = s.label;
+    document.getElementById('p-name').textContent = s.name;
+    var open = document.getElementById('p-open');
+    var box = document.getElementById('p-embed');
+    var id2 = pid(s.playlist);
+    if(id2){
+      open.href = s.playlist; open.hidden = false;
+      open.onclick = function(){ gcEvent('open-spotify/'+s.id); };
+      box.innerHTML = '<iframe src="https://open.spotify.com/embed/playlist/'+id2+'?utm_source=generator" '+
+        'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="'+s.name+' playlist"></iframe>';
+    } else {
+      open.hidden = true;
+      box.innerHTML = '<div class="wait">The '+s.name+' playlist is coming soon.</div>';
+    }
+    if(push && history.replaceState) history.replaceState(null,'','#'+s.id);
+  }
+
+  select((location.hash||'').replace('#',''), false);
+  window.addEventListener('hashchange', function(){ select(location.hash.replace('#',''), false); });
+})();
+</script>
+</body>
+</html>
