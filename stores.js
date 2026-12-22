@@ -8,7 +8,7 @@
    ============================================================ */
 /* 방문 통계(GoatCounter) 주소 코드 — https://(이 코드).goatcounter.com 에서 확인
    채용 페이지와 같은 계정을 써도 주소(호스트)별로 따로 집계됩니다. */
-window.GOATCOUNTER = "milloarchive";
+window.GOATCOUNTER = "housebyhouse";
 
 window.STORES = [
   {
